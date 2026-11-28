@@ -1,10 +1,115 @@
 ﻿<!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
-
-</body>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+        <link rel="stylesheet" href="./css/main.css">
+        <link rel="stylesheet" href="./css/project-style.css">
+    
+        <link rel="icon" href="images/generic/star.png">
+        <title>Portfolio - Projects</title>
+    </head>
+    <body>
+        <div id="site-header"></div>
+        <main>
+            <section aria-label="Project catalogue"
+                data-catalogue="all"
+                class="catalogue-container">
+                <h1>Project catalogue</h1>
+                
+                <search id="search-interface" class="catalogue-search-container">
+                    <div class="search-bar-container">
+                        <label for="search-input">
+                            Search project</label>
+                        <form data-search-form class="search-bar-body">
+                            <button type="submit" aria-label="Submit search"
+                                class="search-bar-button">
+                                <img src="./images/generic/search-symbol.png" alt="search text button"
+                                    class="inline-icon">
+                                
+                            </button>
+                            <input type="search"
+                                   id="search-input"
+                                   name="query"
+                                   autocomplete="off"
+                                   placeholder="Search for...">
+                            <button type="reset" aria-label="Clear search"
+                                class="search-bar-button">
+                                <img src="./images/generic/clear-circle-symbol.png" alt="clear text button"
+                                    class="inline-icon">
+                                
+                            </button>
+                        </form>
+                    </div>
+                    <div class="tag-filter-container">
+                        <button class="add-tag-button">
+                            <img src="./images/generic/tag-symbol.png" alt="tag icon"
+                                class="inline-icon">
+                            Filter tags...
+                        </button>
+                        <ul id="applied-tags" class="inspector-tags">
+                            <li class="tag">
+                                <span>dummy tag</span>
+                            </li>
+                            <li class="tag">
+                                <span>dummy tag</span>
+                            </li>
+                            <li class="tag">
+                                <span>dummy tag</span>
+                            </li>
+                            
+                        </ul>
+                        <div class="tag-menu-popup">
+                            <label>Project status</label>
+                            <ul class="tag-list">
+                                <li class="tag">
+                                    <span>dummy tag</span>
+                                </li>
+                                <li class="tag">
+                                    <span>dummy tag</span>
+                                </li>
+                                <li class="tag">
+                                    <span>dummy tag</span>
+                                <li class="tag">
+                                    <span>dummy tag</span>
+                                </li>
+                            </ul>
+                            <label>Project tags</label>
+                            <ul class="tag-list">
+                                <li class="tag">
+                                    <span>dummy tag</span>
+                                </li>
+                                <li class="tag">
+                                    <span>dummy tag</span>
+                                <li class="tag">
+                                    <span>dummy tag</span>
+                                </li>
+                                <li class="tag">
+                                    <span>dummy tag</span>
+                                </li>
+                                <li class="tag">
+                                    <span>dummy tag</span>
+                                </li>
+                                <li class="tag">
+                                    <span>dummy tag</span>
+                                </li>
+                                <li class="tag">
+                                    <span>dummy tag</span>
+                                </li>
+                                
+                            </ul>
+                        </div>
+                    </div>
+                </search>
+                
+                <ul class="card-listing">
+                    
+                </ul>
+            </section>
+        </main>
+    
+        <script type="module" src="./js/main.js"></script>
+        <script type="module" src="./js/project-modules/catalogue-entry.js"></script>
+    </body>
 </html>

@@ -24,7 +24,9 @@ Catalogue classes
     
     border: 5px solid var(--border);
     border-radius: 15px;
-    
+
+
+    color: var(--text);
     background-color: var(--bg-light);
 }
 
@@ -35,12 +37,6 @@ Catalogue classes
 .catalogue-container.compact-mode .project-card{
     height: 455px;
     width: 100%;
-}
-
-.catalogue-container > h2{
-    font-size: 30px;
-    
-    color: var(--text);
 }
 
 .card-listing{
@@ -55,12 +51,120 @@ Catalogue classes
     max-width: 100%;
 }
 
+/*============ Search interface ============*/
+.catalogue-search-container{
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
+    margin-block-end: 50px;
+    
+    
+    width: 80%;
+}
+
+/*Search bar*/
+.search-bar-container{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    
+    width: 60%;
+}
+
+.search-bar-body{
+    display: flex;
+    justify-content: stretch;
+    padding: 10px;
+    
+    flex-grow: 1;
+    
+    border: 2px solid var(--border-muted);
+    border-radius: 15px;
+    
+    color: var(--text);
+    background-color: var(--bg-light);
+}
+
+.search-bar-body > input[type='search']{
+    flex-grow: 1;
+    
+    margin:0;
+    padding:0;
+
+    outline: none;
+    border: none;
+    
+    color:inherit;
+    font: inherit;
+    background: none;
+}
+
+.search-bar-body > input[type='search']::-webkit-search-cancel-button{
+    display: none;
+}
+
+.search-bar-button{
+    align-self: center;
+    cursor: pointer;
+
+    flex-shrink: 0;
+    padding:0;
+
+    aspect-ratio: 1;
+
+    border: none;
+    background: transparent;
+}
+
+/*Tag filtering*/
+.tag-filter-container{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    position: relative;
+    
+    width: 40%;
+    
+    
+}
+
+.add-tag-button{
+    cursor: pointer;
+    
+    border: 2px solid var(--border);
+    border-radius: 15px;
+    background: transparent;
+    
+    font: inherit;
+    color: inherit;
+}
+
+
+.tag-menu-popup{
+    display: none;
+    flex-direction: column;
+    padding: 5px;
+    position: absolute;
+    
+    top: 110%;
+    right: 0;
+    
+    width: 100%;
+    height: fit-content;
+    
+    border: 5px solid var(--border);
+    border-radius: 5px;
+    background: var(--highlight);
+}
+
+.tag-menu-popup.active{
+    display: flex;
+}
 /*=========================================
 Project card classes
 ========================================= */
 .project-card{
     cursor: pointer;
-    
     
     display: flex;
     flex-direction: column;
@@ -74,6 +178,7 @@ Project card classes
     border: var(--card-border-size) solid var(--border);
     border-radius: 15px;
     
+    color: black;
     background-color: var(--primary);
 }
 

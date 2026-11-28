@@ -32,8 +32,14 @@ export class ExternalLink{
     }
 }
 
+export class ProjectSearchPackage{
+    constructor() {
+        this.searchTokens = [];
+        this.tagFilters = [];
+    }
+}
 //Read only objects
-export const ProjectTags = Object.freeze({
+export const PROJECT_TAGS = Object.freeze({
     /*Project type*/
     GAME: 'Game',
     WEB: 'Web',
@@ -49,14 +55,21 @@ export const ProjectTags = Object.freeze({
     CPLUSPLUS: 'C++',
 })
 
-export const ProjectStatus = Object.freeze({
+export const PROJECT_STATUS = Object.freeze({
     COMPLETED: 'Completed',
     ONGOING: 'Ongoing',
     ONHOLD: "On hold",
     CANCELLED: 'Cancelled',
 })
 
-export const CatalogueType = Object.freeze({
+export const CATALOGUE_TYPE = Object.freeze({
     FEATURED: 'featured',
     ALL: 'all'
 })
+
+export const PROTECTED_TERMS = Object.freeze([
+    //Ideally keep entries lowercase as text is normalised during query processing
+    "c++",
+    "c#",
+    ".net"
+])

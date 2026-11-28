@@ -1,4 +1,4 @@
-import {Project, ProjectTags, ProjectStatus, ExternalLink} from "./project-definitions.js";
+import {Project, PROJECT_TAGS, PROJECT_STATUS, ExternalLink} from "./project-definitions.js";
 
 export const projects = [
     new Project({
@@ -13,11 +13,11 @@ export const projects = [
             "\n" +
             "Who knows what you'll find lurking in the depths...",
         tags: [
-            ProjectTags.GAME,
-            ProjectTags.APPLICATION,
-            ProjectTags.UE
+            PROJECT_TAGS.GAME,
+            PROJECT_TAGS.APPLICATION,
+            PROJECT_TAGS.UE
         ],
-        status: ProjectStatus.COMPLETED,
+        status: PROJECT_STATUS.COMPLETED,
         uploadDate: "30/04/2025",
         highlights:[
             'One of my final projects in my undergrad at ARU',
@@ -40,10 +40,10 @@ export const projects = [
         thumbnail: "./images/projects/website-thumbnail.png",
         description: "The website you are currently on!",
         tags: [
-            ProjectTags.WEB,
-            ProjectTags.APPLICATION,
+            PROJECT_TAGS.WEB,
+            PROJECT_TAGS.APPLICATION,
         ],
-        status: ProjectStatus.ONGOING,
+        status: PROJECT_STATUS.ONGOING,
         uploadDate: "30/10/2026",
         highlights:[
             'Developed through HTML, CSS and JavaScript',
