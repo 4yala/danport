@@ -7,7 +7,7 @@ export function processSpecialCharacters(string, protectedChars = [], protectedT
     //Character rules may be dynamic introduced into the function
     //however for the time being this is a static rule
     const separatorChars = new CharacterRule({
-        characters: ['/', '-', '_'],
+        characters: ['/', '-', '_', '.'],
         format: ' ',
         protectedLabel: 'SEPARATORCHAR'
     });
@@ -49,7 +49,7 @@ export function processSpecialCharacters(string, protectedChars = [], protectedT
     //character
     const escapedPreserveChar = RegExp.escape(PRESERVATION_CHAR);
     const excludeRegExp = new RegExp(
-        `[^a-zA-Z0-9${escapedPreserveChar}]`,
+        `[^a-zA-Z0-9\\s${escapedPreserveChar}]`,
         'g'
     );
 

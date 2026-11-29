@@ -39,7 +39,6 @@ async function loadInspector(){
     exitButton.addEventListener('click', hideInspector);
     
     
-    
     inspectorElem.addCustomEventListener('tracked-click', (event) =>{
         if(event.releaseEvent.target === inspectorElem){
             hideInspector();
@@ -98,7 +97,7 @@ function processCardInteraction(event){
     renderInspector(project);
 }
 
-function loadUnfilteredList(){
+export function loadUnfilteredList(){
     let projectList = [];
     switch (catalogue.dataset.catalogue){
         case 'featured':
@@ -111,15 +110,14 @@ function loadUnfilteredList(){
     
     renderCatalogue(projectList)
 }
-function renderCatalogue(projectList){
+export function renderCatalogue(projectList){
     if(!Array.isArray(projectList)){
         throw new Error('No project data provided');}
     
     cardContainer.replaceChildren();
-    projectList.forEach(project => {
+    for (const project of projectList){
         cardContainer.append(createCard(project, cardTemplate));
-    })
-    
+    }
 }
 function createCard(project, template){
     const cardElem = template.content.firstElementChild.cloneNode(true)

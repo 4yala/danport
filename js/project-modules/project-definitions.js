@@ -1,4 +1,7 @@
-﻿//Data classes
+﻿//Utility imports
+import * as SearchUtil from "../utility-modules/search-util.js";
+
+//Data classes
 export class Project{
     constructor({
         id,
@@ -21,6 +24,44 @@ export class Project{
         this.highlights = highlights;
         this.links = links;
     }
+    
+    matchesSearch(searchPackage){
+        //match filters
+        const projectFilters = [...this.tags, this.status]
+        
+        const filterPassed = searchPackage.tagFilters.every(filter =>
+            projectFilters.includes(filter));
+        
+        if(!filterPassed){
+            console.log(`${this.title} failed the filter match`);
+            return false;
+        }
+        
+        //match text
+        //Currently the comparable text is only the title and the highlights
+        const projectText = `${this.title} ${this.highlights.join(' ')}`;
+        
+        //Normalise the text the same way the input is done
+        let processedText = projectText.toLowerCase();
+        
+        processedText = SearchUtil.processSpecialCharacters(
+            processedText,[], PROTECTED_TERMS);
+        
+        const projectTokens = SearchUtil.generateTokens(processedText);
+        
+        
+        //Finally compare under the same format
+        const textMatchPassed = searchPackage.searchTokens.every(token =>
+            projectTokens.includes(token));
+        if(!textMatchPassed){
+            console.log(`${this.title} failed the text match`);
+            return false;
+        }
+        
+        
+        //Finally if no interruptions satisfy the match
+        return true;
+    }
 }
 
 export class ExternalLink{
@@ -36,6 +77,11 @@ export class ProjectSearchPackage{
     constructor() {
         this.searchTokens = [];
         this.tagFilters = [];
+    }
+    
+    isEmpty(){
+        return (this.tagFilters.length === 0 && 
+            this.searchTokens.length === 0);
     }
 }
 //Read only objects
