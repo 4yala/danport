@@ -7,20 +7,73 @@ import {queryProjects} from "./project-manager.js";
 //================ Variables ================
 //Elements 
 const searchRoot = document.getElementById('search-interface');
+
 const searchForm = loadSearchForm();
-const searchInput = searchForm.querySelector('#search-input');
+const searchInput = loadSearchInput();
+
+const filterOptions = searchRoot?.querySelector('#filter-options');
+const filterMenu = loadFilterMenu();
+const filterBanner = loadFilterBanner();
+
 
 //Dynamic 
 const searchPackage = new ProjectSearchPackage();
 
+
 //================ Functions ================
 //==== Element loading ====
 function loadSearchForm(){
-    const element = searchRoot.querySelector('[data-search-form]');
+    if(!searchRoot) return;
+    
+    const element = searchRoot.querySelector('#search-bar');
     
     element.addEventListener('submit', handleSearchInteraction);
     
     return element;
+}
+function loadSearchInput(){
+    if(!searchForm)return;
+    
+    const inputElem = searchForm.querySelector('#search-input');
+    const clearButton = searchForm.querySelector('[data-bar-button="clear"]');
+
+    //Init clear button state
+    clearButton.hidden = true;
+    
+    //Bind to react with interactions
+    
+    //User naturally clears
+    inputElem.addEventListener('input', () =>{
+        clearButton.hidden = !searchInput.value;
+    })
+    //Search bar clears (When the button is interacted with)
+    searchForm.addEventListener('reset', () =>{
+        clearButton.hidden = true;
+    })
+    
+    return inputElem;
+}
+
+function loadFilterMenu(){
+    if(!searchRoot)return;
+    
+    const menu = searchRoot.querySelector('[data-tag-list="applicable"]');
+    
+    const menuSwitch = searchRoot.querySelector('[data-switch-button="filter-menu"]');
+    menuSwitch.addEventListener('click',() => {
+        toggleTagMenu();
+    })
+    
+    return menu;
+}
+
+function loadFilterBanner(){
+    if(!searchRoot)return;
+    
+    const banner = searchRoot.querySelector('[data-tag-list="applied"]');
+    
+    
+    return banner;
 }
 
 //Init
@@ -88,3 +141,23 @@ function processSearchInput(input){
 }
 
 //==== Tag filtering functions ====
+function toggleTagMenu(toggle){
+    if(toggle === undefined){
+        toggle = !filterMenu.classList.contains('active');
+    }
+    
+    filterMenu.classList.toggle('active', toggle);
+
+    if(toggle) 
+        document.addEventListener('pointerdown', handleOutsideTagMenuClick);
+    else
+        document.removeEventListener('pointerdown', handleOutsideTagMenuClick);
+    
+}
+
+function handleOutsideTagMenuClick(event){
+    if(!filterOptions.contains(event.target)){
+        toggleTagMenu(false);
+    }
+}
+

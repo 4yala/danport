@@ -117,7 +117,7 @@ Catalogue classes
 }
 
 /*Tag filtering*/
-.tag-filter-container{
+.filter-options{
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -125,10 +125,14 @@ Catalogue classes
     
     width: 40%;
     
-    
+    pointer-events: none;
 }
 
-.add-tag-button{
+.filter-options > *{
+    pointer-events: auto;
+}
+
+.add-filter-button{
     cursor: pointer;
     
     border: 2px solid var(--border);
@@ -139,8 +143,21 @@ Catalogue classes
     color: inherit;
 }
 
+.applied-filters-display{
+    list-style: none;
 
-.tag-menu-popup{
+    display: flex;
+    overflow: hidden;
+    padding: 5px;
+    gap: 5px;
+    
+    width: 100%;
+    
+    border: 2px solid var(--border);
+    border-radius: 10px;
+}
+
+.filter-menu-popup{
     display: none;
     flex-direction: column;
     padding: 5px;
@@ -157,7 +174,7 @@ Catalogue classes
     background: var(--highlight);
 }
 
-.tag-menu-popup.active{
+.filter-menu-popup.active{
     display: flex;
 }
 /*=========================================

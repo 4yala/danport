@@ -3,10 +3,12 @@ import * as MainUtil from "../main.js"
 import {SITE_ROOT} from "../paths.js";
 import "../utility-modules/extension-functions.js"
 
+const TagFactory = await import(new URL("./components/multi-type/tags/tags-factory.js", SITE_ROOT));
+
 
 //================ Variables ================
-const catalogue = document.querySelector('[data-catalogue]')
-const cardContainer = catalogue.querySelector('.card-listing')
+const catalogue = document.querySelector('[data-catalogue]');
+const cardContainer = loadCardContainer();
 const cardTemplate = await loadCardTemplate();
 const projectInspector = await loadInspector();
 
@@ -35,32 +37,28 @@ async function loadInspector(){
     MainUtil.overlayContainer.append(inspectorElem);
     
     //Bind exit logic
-    const exitButton = inspectorElem.querySelector('.inspector-concealer');
-    exitButton.addEventListener('click', hideInspector);
-    
+    const inspectorPanel = inspectorElem.querySelector('#inspector-panel');
     
     inspectorElem.addCustomEventListener('tracked-click', (event) =>{
-        if(event.releaseEvent.target === inspectorElem){
+        if(!inspectorPanel.contains(event.releaseEvent.target)){
             hideInspector();
         }
     })
     
-    /*
-    inspectorElem.addEventListener('click', (event) => {
-        if (event.target === inspectorElem) {
-            hideInspector();
-        }
-    });
-    */
     return inspectorElem;
+}
+
+function loadCardContainer(){
+    const listElem = catalogue.querySelector('.card-listing');
+    
+    listElem.addEventListener('click', processCardInteraction);
+    
+    return listElem;
 }
 
 //Init
 export function initRenderer(){
     if(!catalogue || !cardContainer) {return;}
-    
-    //Bind interactions
-    cardContainer.addEventListener('click', processCardInteraction);
     
     loadUnfilteredList();
 }
@@ -70,14 +68,8 @@ function populateTags(tags = [], listContainer){
     listContainer.replaceChildren();
     
     tags.forEach(tag =>{
-        const tagLabel = document.createElement('li');
-        tagLabel.classList.add('tag')
-
-        const tagText = document.createElement('span');
-        tagText.textContent = tag;
-
-        tagLabel.append(tagText);
-
+        const tagLabel = TagFactory.createDefaultTag(tag);
+            
         listContainer.append(tagLabel);
     })
 }
@@ -120,9 +112,9 @@ export function renderCatalogue(projectList){
     }
 }
 function createCard(project, template){
-    const cardElem = template.content.firstElementChild.cloneNode(true)
+    const cardElem = template.content.firstElementChild.cloneNode(true);
     
-    const thumbnail = cardElem.querySelector('[data-thumbnail]')
+    const thumbnail = cardElem.querySelector('[data-thumbnail]');
     thumbnail.src = new URL(project.thumbnail, SITE_ROOT);
     thumbnail.alt = project.title;
 

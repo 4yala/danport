@@ -22,12 +22,12 @@
                     <div class="search-bar-container">
                         <label for="search-input">
                             Search project</label>
-                        <form data-search-form class="search-bar-body">
+                        <form id="search-bar" class="search-bar-body">
                             <button type="submit" aria-label="Submit search"
-                                class="search-bar-button">
+                                class="search-bar-button"
+                                data-bar-button="submit">
                                 <img src="./images/generic/search-symbol.png" alt="search text button"
                                     class="inline-icon">
-                                
                             </button>
                             <input type="search"
                                    id="search-input"
@@ -35,32 +35,31 @@
                                    autocomplete="off"
                                    placeholder="Search for...">
                             <button type="reset" aria-label="Clear search"
-                                class="search-bar-button">
-                                <img src="./images/generic/clear-circle-symbol.png" alt="clear text button"
+                                class="search-bar-button"
+                                data-bar-button="clear">
+                                <img src="./images/generic/remove-symbol.png" alt="clear text button"
                                     class="inline-icon">
-                                
                             </button>
                         </form>
                     </div>
-                    <div class="tag-filter-container">
-                        <button class="add-tag-button">
+                    <div id="filter-options" class="filter-options">
+                        <button class="add-filter-button"
+                            data-switch-button="filter-menu">
                             <img src="./images/generic/tag-symbol.png" alt="tag icon"
                                 class="inline-icon">
-                            Filter tags...
+                            Add filters...
                         </button>
-                        <ul id="applied-tags" class="inspector-tags">
-                            <li class="tag">
-                                <span>dummy tag</span>
+                        <ul id="applied-filters" class="applied-filters-display"
+                            data-tag-list="applied">
+                            <li class="tag applicable applied">
+                                <span>Dummy tag</span>
+                                <img src="./images/generic/remove-symbol.png" alt="remove">
                             </li>
                             <li class="tag">
-                                <span>dummy tag</span>
-                            </li>
-                            <li class="tag">
-                                <span>dummy tag</span>
-                            </li>
-                            
+                                <img src="./images/generic/add-symbol.png" alt="apply">
+                                <span>Dummy tag</span>
                         </ul>
-                        <div class="tag-menu-popup">
+                        <div class="filter-menu-popup" data-tag-list="applicable">
                             <label>Project status</label>
                             <ul class="tag-list">
                                 <li class="tag">

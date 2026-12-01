@@ -140,7 +140,7 @@ Tags
 .tag{
     display: flex;
     align-items: center;
-    padding: 3px;
+    padding: 5px;
     gap:5px;
     
     flex-shrink: 0;
@@ -149,12 +149,9 @@ Tags
     border-radius: 5px;
     
     background-color: var(--bg-light);
-    
-    text-decoration: none;
-}
 
-.tag span{
     color: var(--text);
+    text-decoration: none;
 }
 
 .tag img{
@@ -162,6 +159,17 @@ Tags
     
     width: 20px;
     height: 20px;
+}
+
+
+.tag.applicable{
+    cursor: pointer;
+}
+
+.tag.applicable.applied{
+    
+    background-color: var(--highlight);
+    border: 1px solid var(--border);
 }
 
 /*=========================================
@@ -179,7 +187,6 @@ Content containers
 
 .content-container p{
     font-size: 18px;
-    
     color: var(--text-muted);
 }
 
