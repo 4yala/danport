@@ -1,10 +1,16 @@
 ﻿import * as SearchUtil from "../utility-modules/search-util.js"
-import {ProjectSearchPackage, PROTECTED_TERMS} from "./project-definitions.js";
+import {PROJECT_TAGS, PROJECT_STATUS, ProjectSearchPackage, PROTECTED_TERMS} from "./project-definitions.js";
 import {renderCatalogue, loadUnfilteredList} from "./project-renderer.js";
 import {queryProjects} from "./project-manager.js";
+import {SITE_ROOT} from "../paths.js";
 
+const TagFactory = await import(new URL('./components/multi-type/tags/tags-factory.js', SITE_ROOT));
 
 //================ Variables ================
+//Data collections
+const generalFilters = [];
+const exclusiveFilterCollections = [];
+
 //Elements 
 const searchRoot = document.getElementById('search-interface');
 
@@ -16,8 +22,9 @@ const filterMenu = loadFilterMenu();
 const filterBanner = loadFilterBanner();
 
 
-//Dynamic 
+//Dynamic
 const searchPackage = new ProjectSearchPackage();
+const appliedFilters = [];
 
 
 //================ Functions ================
@@ -59,10 +66,40 @@ function loadFilterMenu(){
     
     const menu = searchRoot.querySelector('[data-tag-list="applicable"]');
     
+    //Switch
     const menuSwitch = searchRoot.querySelector('[data-switch-button="filter-menu"]');
     menuSwitch.addEventListener('click',() => {
-        toggleTagMenu();
+        toggleFilterMenu();
     })
+    
+    //=== Filter collection setups ===
+    
+    //General
+    const generalContainer = menu.querySelector('[data-filters="general"]');
+    for (const tag of Object.values(PROJECT_TAGS)){
+        const tagClass = TagFactory.createApplicableTag(tag, false);
+        
+        generalFilters.push(tagClass);
+        
+        generalContainer.append(tagClass.element);
+    }
+    generalContainer.addEventListener('click', handleFilterInteraction);
+    
+    //== Exclusive filter population ==
+    //Status 
+    const statusesContainer = menu.querySelector('[data-filters="status"]');
+    const statusFilters =[];
+    for (const status of Object.values(PROJECT_STATUS)){
+        const tagClass = TagFactory.createApplicableTag(status, false);
+        
+        statusFilters.push(tagClass);
+        
+        statusesContainer.append(tagClass.element);
+    }
+    statusesContainer.addEventListener('click', handleExclusiveFilterInteraction);
+    
+    //Apply all to the "exclusives" collection
+    exclusiveFilterCollections.push(statusFilters);
     
     return menu;
 }
@@ -72,6 +109,7 @@ function loadFilterBanner(){
     
     const banner = searchRoot.querySelector('[data-tag-list="applied"]');
     
+    banner.addEventListener('click', handleQuickFilterRemoval);
     
     return banner;
 }
@@ -141,7 +179,42 @@ function processSearchInput(input){
 }
 
 //==== Tag filtering functions ====
-function toggleTagMenu(toggle){
+
+// == Filter management ==
+function updateFilter(filter){
+    if(filter.applied){
+        if(appliedFilters.some(tag => tag.content === filter.content)){
+            console.error(`Attempting to apply filter twice = ${filter.content}`);
+            return;
+        }
+        const removableFilter = TagFactory.createApplicableTag(filter.content, true);
+        
+        appliedFilters.push(removableFilter);
+        filterBanner.append(removableFilter.element);
+        
+        searchPackage.tagFilters.push(filter.content);
+    }
+    else{
+        if(!appliedFilters.some(tag => tag.content === filter.content)){
+            console.error(`Attempting to remove filter twice = ${filter.content}`);
+            return;
+        }
+        
+        const removableFilter = appliedFilters.find(tag => tag.content === filter.content);
+        const filterIndex = appliedFilters.indexOf(removableFilter);
+        
+        removableFilter.remove();
+        appliedFilters.splice(filterIndex, 1);
+        
+        const queryIndex = searchPackage.tagFilters.indexOf(filter.content);
+        searchPackage.tagFilters.splice(queryIndex, 1);
+    }
+    
+    submitSearchPackage();
+}
+
+// == Menu ==
+function toggleFilterMenu(toggle){
     if(toggle === undefined){
         toggle = !filterMenu.classList.contains('active');
     }
@@ -149,15 +222,65 @@ function toggleTagMenu(toggle){
     filterMenu.classList.toggle('active', toggle);
 
     if(toggle) 
-        document.addEventListener('pointerdown', handleOutsideTagMenuClick);
+        document.addEventListener('pointerdown', handleOutsideFilterMenuClick);
     else
-        document.removeEventListener('pointerdown', handleOutsideTagMenuClick);
+        document.removeEventListener('pointerdown', handleOutsideFilterMenuClick);
     
 }
-
-function handleOutsideTagMenuClick(event){
+function handleOutsideFilterMenuClick(event){
     if(!filterOptions.contains(event.target)){
-        toggleTagMenu(false);
+        toggleFilterMenu(false);
     }
 }
 
+// == Interaction callbacks ==
+function handleFilterInteraction(event){
+    const filter = generalFilters.find(tag =>
+        tag.element.contains(event.target));
+    if(!filter) return;
+    
+    filter.applied = !filter.applied;
+    updateFilter(filter);
+}
+function handleExclusiveFilterInteraction(event){
+    //Find the list it belongs to
+    const exclusiveList = exclusiveFilterCollections.find(collection =>
+        collection.some(tag => tag.element.contains(event.target)));
+    if(!exclusiveList)return;
+    
+    //Check again and cache the element we're working with
+    const filter = exclusiveList.find(tag =>
+        tag.element.contains(event.target));
+    
+    if(!filter.applied){
+        //Unset all that are already applied, for exclusivity
+        const overlappingFilters = exclusiveList.filter(filter => filter.applied);
+        
+        for (const filter of overlappingFilters){
+            filter.applied = false;
+            updateFilter(filter);
+        }
+        
+    }
+    
+    //Finally process interaction
+    filter.applied = !filter.applied;
+    updateFilter(filter);
+}
+
+function handleQuickFilterRemoval(event){
+    const filter = appliedFilters.find(tag => 
+        tag.element.contains(event.target));
+    if(!filter)return;
+    
+    filter.applied = false;
+    updateFilter(filter);
+    
+    
+    //Find original tag class
+    const originalFilter = generalFilters.find(tag => tag.content === filter.content)
+    ?? exclusiveFilterCollections.flat().find(tag => tag.content === filter.content);
+    
+    if(originalFilter) originalFilter.applied = false;
+    else console.warn(`Removed tag filter ${filter.content} not found in any collection`);
+}

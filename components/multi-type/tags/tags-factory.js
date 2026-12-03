@@ -26,6 +26,9 @@ export function createDefaultTag(label){
 
 export function createApplicableTag(content, value){
     const tagElem = baseTagElem.content.firstElementChild.cloneNode(true);
+
+    const tagLabel = tagElem.querySelector('span');
+    tagLabel.textContent = content;
     
     tagElem.classList.add('applicable');
     const stateImg = document.createElement('img');
@@ -71,7 +74,6 @@ class ApplicableTag {
         this.#_element.classList.toggle('applied',value);
         this.#stateImg.src = value ? this.#removeIconSrc.href : this.#applyIconSrc.href;
     }
-    
     remove(){
         this.#_element.remove();
     }

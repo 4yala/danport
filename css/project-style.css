@@ -76,7 +76,8 @@ Catalogue classes
     justify-content: stretch;
     padding: 10px;
     
-    flex-grow: 1;
+    
+    height: 34px;
     
     border: 2px solid var(--border-muted);
     border-radius: 15px;
@@ -150,8 +151,12 @@ Catalogue classes
     overflow: hidden;
     padding: 5px;
     gap: 5px;
+    margin-block: 5px;
     
+    
+    min-height: 34px;
     width: 100%;
+    
     
     border: 2px solid var(--border);
     border-radius: 10px;
