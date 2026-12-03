@@ -3,11 +3,85 @@ Global
 ========================================= */
 
 :root{
+    /* ========== Colours ========== */
+    /* Palette */
+    --primary-colour: oklch(75% 0.11 270);
+    --primary-chroma: 0.11;
+    --primary-hue: 270;
+    
+    --secondary-colour: oklch(0.6 0.05 226);
+    --secondary-colour-1: oklch(0.4 0.048 251);
+    --secondary-chroma: 0.05;
+    --secondary-hue: 226;
+    
+    --tertiary-colour: oklch(0.6 0.09 186);
+    --tertiary-chroma: 0.09;
+    --tertiary-hue: 186;
+    
+    
+    /* General structure */
+    --colour-page: oklch(0.1 0.05 226);
+    --colour-header: oklch(0.15 0.05 226);
+    
+    --colour-overlay-bg: auto;
+    --colour-overlay-panel: auto;
+    
+    --colour-block-highlight: auto;
+    --colour-block-highlight-border: auto;
+    --colour-block-content: auto;
+    --colour-block-content-border: auto;
+    --colour-block-collection: auto;
+    --colour-block-collection-border: auto;
+    --colour-block-overlay: auto;
+    --colour-block-overlay-border: auto;
+    
+    /* Individual elements */
+    --colour-content: auto;
+    --colour-content-bold: auto;
+    --colour-content-muted: auto;
+    --colour-content-bg: auto;
+    --colour-content-bg-interacted: auto;
+    
+    /* THESE ARE NOT RELATED TO EACH OTHER, THEY ARE CURRENTLY EXPLORED AS ALTERNATIVES */
+    --colour-component-border: auto;
+    --colour-component-fill: auto;
+    
+    /* Interactive */
+    --colour-interactive: oklch(0.7 0.1 260);
+    --colour-interactive-bg: auto;
+    --colour-interactive-bg-hover: auto;
+    
+    
     --bg-dark: oklch(0.1 0.05 226);
     --bg: oklch(0.15 0.05 226);
     --bg-light: oklch(0.2 0.05 226);
+    
+    --block-bg-dark: var();
+    --block-bg: var();
+    --block-bg-light: var();
+    --block-border-dark: var();
+    --block-border-light: var();
+    
+    --overlay-block-bg:var();
+    --overlay-block-border: var();
+    
+    --text-dark: var();
+    --text-dark-muted: var();
     --text: oklch(0.96 0.1 226);
     --text-muted: oklch(0.76 0.1 226);
+    --text-light: var();
+    --text-light-muted: var();
+    
+    --content-border-dark: var();
+    --content-border-light: var();
+    --content-bg-dark: var();
+    --content-bg: var();
+    --content-bg-light: var();
+    
+    --interactive: oklch(0.7 0.1 260);
+    --interactive-muted: var();
+    
+    
     --highlight: oklch(0.5 0.1 226);
     --border: oklch(0.4 0.1 226);
     --border-muted: oklch(0.3 0.1 226);
@@ -34,7 +108,7 @@ body {
     
     margin: 0;
     
-    background-color: var(--bg-dark);
+    background-color: var(--colour-page);
 }
 
 body.overlay-active{
@@ -61,7 +135,7 @@ Header classes
     align-items: center;
     padding: 12px 24px;
     
-    background-color: var(--bg);
+    background-color: var(--colour-header);
 }
 
 .header-options{
@@ -79,8 +153,6 @@ Header classes
     font-size: 18px;
     
     display: inline-block;
-    
-    color: var(--primary);
 }
 
 .header-icon{
@@ -89,6 +161,8 @@ Header classes
 }
 
 .header-interactable {
+    color: var(--colour-interactive);
+    
     transition: transform 0.2s ease;
 }
 

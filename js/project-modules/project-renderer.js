@@ -107,6 +107,12 @@ export function renderCatalogue(projectList){
         throw new Error('No project data provided');}
     
     cardContainer.replaceChildren();
+    
+    if(projectList.length === 0){
+        cardContainer.textContent = "No results founds";
+        return;
+    }
+    
     for (const project of projectList){
         cardContainer.append(createCard(project, cardTemplate));
     }
