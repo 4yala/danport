@@ -5,30 +5,72 @@ Global
 :root{
     /* ========== Colours ========== */
     /* Palette */
-    --primary-colour: oklch(75% 0.11 270);
-    --primary-chroma: 0.11;
-    --primary-hue: 270;
     
-    --secondary-colour: oklch(0.6 0.05 226);
+    /* 
+    Primary is used as a baseline for anything that is considered "content"
+    This applies to things like text, buttons, icons, etc 
+    */
+    --primary-first-option: oklch(75% 0.11 270);
+    
+    --primary-colour: oklch(
+        74%
+        var(--primary-chroma)
+        var(--primary-hue)
+    );
+    --primary-chroma: 0.056;
+    --primary-hue: 236;
+    
+    --primary-100: oklch(from var(--primary-colour) 90% c h);
+    --primary-300: oklch(from var(--primary-colour) 84% c h);
+    --primary-500: oklch(from var(--primary-colour) l c h);
+    --primary-700: oklch(from var(--primary-colour) 71% c h);
+    --primary-900: oklch(from var(--primary-colour) 65% c h);
+    
+    /*
+    Secondary is a bold, dark, neutral tone, mainly intended for backgrounds that encapsulate content in.
+    Any level of background, page, container, component, etc.
+     */
+    
+    --secondary-colour-0: oklch(0.6 0.05 226);
     --secondary-colour-1: oklch(0.4 0.048 251);
-    --secondary-chroma: 0.05;
-    --secondary-hue: 226;
+    --secondary-colour-2: oklch(0.45 0.05 251);
     
+    --secondary-colour: oklch(
+        25%
+        var(--secondary-chroma)
+        var(--secondary-hue)
+    );
+    --secondary-chroma: 0.04;
+    --secondary-hue: 233;
+    
+    --secondary-100: oklch(from var(--secondary-colour) 40%  c h);
+    --secondary-300: oklch(from var(--secondary-colour) 32% c h);
+    --secondary-500: oklch(from var(--secondary-colour) l c h);
+    --secondary-700: oklch(from var(--secondary-colour) 17% c h);
+    --secondary-900: oklch(from var(--secondary-colour) 10% c h);
+    
+    /*
+    The tertiary colour is an intentionally contrasting colour.
+    It's intention is still experimental and unsure, although first-hand intention is to highlight certain borders, 
+    accents and complementary details.
+    */
     --tertiary-colour: oklch(0.6 0.09 186);
     --tertiary-chroma: 0.09;
     --tertiary-hue: 186;
     
     
     /* General structure */
-    --colour-page: oklch(0.1 0.05 226);
-    --colour-header: oklch(0.15 0.05 226);
+    --colour-page: var(--secondary-900);
+    --colour-header: var(--secondary-700);
+    --colour-main-body: oklch(from var(--secondary-500) l c h / 0.7);
+    
     
     --colour-overlay-bg: auto;
     --colour-overlay-panel: auto;
     
-    --colour-block-highlight: auto;
+    --colour-block-highlight: var(--secondary-300);
     --colour-block-highlight-border: auto;
-    --colour-block-content: auto;
+    --colour-block-content: var(--secondary-500);
     --colour-block-content-border: auto;
     --colour-block-collection: auto;
     --colour-block-collection-border: auto;
@@ -36,9 +78,9 @@ Global
     --colour-block-overlay-border: auto;
     
     /* Individual elements */
-    --colour-content: auto;
-    --colour-content-bold: auto;
-    --colour-content-muted: auto;
+    --colour-content: var(--primary-500);
+    --colour-content-bold: var(--primary-300);
+    --colour-content-muted: var(--primary-700);
     --colour-content-bg: auto;
     --colour-content-bg-interacted: auto;
     
@@ -47,7 +89,7 @@ Global
     --colour-component-fill: auto;
     
     /* Interactive */
-    --colour-interactive: oklch(0.7 0.1 260);
+    --colour-interactive: var(--primary-100);
     --colour-interactive-bg: auto;
     --colour-interactive-bg-hover: auto;
     
@@ -67,7 +109,7 @@ Global
     
     --text-dark: var();
     --text-dark-muted: var();
-    --text: oklch(0.96 0.1 226);
+    --text: var(--primary);
     --text-muted: oklch(0.76 0.1 226);
     --text-light: var();
     --text-light-muted: var();
@@ -82,6 +124,9 @@ Global
     --interactive-muted: var();
     
     
+    /* Older palette */
+    --text-OLD: oklch(0.96 0.1 226);
+    --text-muted-OLD: oklch(0.76 0.1 226);
     --highlight: oklch(0.5 0.1 226);
     --border: oklch(0.4 0.1 226);
     --border-muted: oklch(0.3 0.1 226);
@@ -118,11 +163,15 @@ body.overlay-active{
 main {
     display: flex;
     flex-direction: column;
-    margin: 40px auto;
+    margin: 0 auto;
+    padding-block: 40px;
+    padding-inline: 10px;
     gap:40px;
     
     width: fit-content;
     max-width: 96%;
+    
+    background-color: var(--colour-main-body);
 }
 
 /*=========================================
@@ -256,7 +305,7 @@ Content containers
     border: 5px solid var(--border-muted);
     border-radius: 15px;
 
-    background-color: var(--bg-light);
+    background-color: var(--colour-block-content);
 }
 
 .content-container p{

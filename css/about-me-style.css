@@ -27,14 +27,16 @@ Home page introduction
     border: 5px solid var(--border-muted);
     border-radius: 15px;
 
-    color: var(--text);
-    background-color: var(--bg-light);
+    background-color: var(--colour-block-highlight);
 }
 
+.introduction-statement > h1{
+    color: var(--colour-content-bold);
+}
 .introduction-statement > p{
     font-size: 20px;
     
-    color: var(--text-muted);
+    color: var(--colour-content);
 }
 
 
