@@ -22,16 +22,11 @@ Home page introduction
 }
 
 .introduction-statement{
-    padding: 20px;
-    
-    border: 5px solid var(--border-muted);
-    border-radius: 15px;
-
-    background-color: var(--colour-block-highlight);
+    padding: 25px;
 }
 
 .introduction-statement > h1{
-    color: var(--colour-content-bold);
+    color: var(--colour-content-title);
 }
 .introduction-statement > p{
     font-size: 20px;
@@ -48,7 +43,7 @@ Home page introduction
     flex-shrink: 0;
     max-width: 300px;
     
-    border: 5px solid var(--border-muted);
+    border: 5px solid var(--colour-content-border);
     border-radius: 15px;
 }
 
@@ -63,7 +58,7 @@ Home page introduction
 Biography page
 ========================================= */
 .biography-page-title{
-    color: var(--text);
+    color: var(--colour-content-bold);
     margin: 0;
 }
 
@@ -78,5 +73,5 @@ Biography page
 .biography-section > h2{
     font-size: 24px;
     
-    color: var(--text);
+    color: var(--colour-content-muted);
 }

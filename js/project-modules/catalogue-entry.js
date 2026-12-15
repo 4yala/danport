@@ -2,6 +2,8 @@
 import {initScaler} from "./catalogue-scaler.js";
 import {initBrowser} from "./project-browser.js";
 
-initScaler();
-initRenderer();
 initBrowser();
+initRenderer();
+
+//Scaler always last after all has subscribed to it pls pls
+initScaler();

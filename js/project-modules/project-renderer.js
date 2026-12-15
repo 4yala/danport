@@ -7,6 +7,8 @@ const TagFactory = await import(new URL("./components/multi-type/tags/tags-facto
 
 
 //================ Variables ================
+
+//=== Elements ===
 const catalogue = document.querySelector('[data-catalogue]');
 const cardContainer = loadCardContainer();
 const cardTemplate = await loadCardTemplate();
@@ -69,7 +71,7 @@ function populateTags(tags = [], listContainer){
     
     tags.forEach(tag =>{
         const tagLabel = TagFactory.createDefaultTag(tag);
-            
+        TagFactory.toggleBorder(tagLabel, true);
         listContainer.append(tagLabel);
     })
 }
@@ -109,7 +111,7 @@ export function renderCatalogue(projectList){
     cardContainer.replaceChildren();
     
     if(projectList.length === 0){
-        cardContainer.textContent = "No results founds";
+        cardContainer.textContent = "No results found";
         return;
     }
     
@@ -119,6 +121,7 @@ export function renderCatalogue(projectList){
 }
 function createCard(project, template){
     const cardElem = template.content.firstElementChild.cloneNode(true);
+    cardElem.style.setProperty('--card-colour', `rgb(${project.colour})`);
     
     const thumbnail = cardElem.querySelector('[data-thumbnail]');
     thumbnail.src = new URL(project.thumbnail, SITE_ROOT);
@@ -186,19 +189,24 @@ function populateInspector(project){
     const linkContainer = projectInspector.querySelector('[data-links]');
     linkContainer.replaceChildren();
 
+    const svgNs = "http://www.w3.org/2000/svg";
     for (const link of project.links){
         const linkElem = document.createElement('a');
         linkElem.textContent = link.label;
         linkElem.href = link.url;
 
         if(link.icon){
-            const iconElem = document.createElement('img');
-            iconElem.src = new URL(link.icon, SITE_ROOT).href;
-            iconElem.alt = "Link icon";
+            const iconContainer = document.createElementNS(svgNs, 'svg');
+            const iconElem = document.createElementNS(svgNs,'use');
+            iconElem.setAttribute("href", new URL(link.icon, SITE_ROOT).href);
+            
+            //iconElem.src = new URL(link.icon, SITE_ROOT).href;
+            //iconElem.alt = "Link icon";
 
-            iconElem.classList.add("inline-icon");
-
-            linkElem.append(iconElem);
+            iconContainer.classList.add("inline-icon");
+            iconContainer.append(iconElem);
+            
+            linkElem.append(iconContainer);
         }
 
         const listElem = document.createElement('li');

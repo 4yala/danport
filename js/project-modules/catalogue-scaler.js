@@ -91,13 +91,14 @@ function updateScale(newCardAmount){
     );
     
     //Update state
-    if(newCardAmount === 1)
+    if(newCardAmount === 1){
         broadcastScaleState(ScaleState.COMPACT);
+    }
     else if(newCardAmount === 2)
         broadcastScaleState(ScaleState.MODERATE);
     else if(cardsPerRow <= 2 && newCardAmount > 2)
         broadcastScaleState(ScaleState.UNRESTRICTED)
-
+    
     cardsPerRow = newCardAmount;
 }
 function handleResize(){

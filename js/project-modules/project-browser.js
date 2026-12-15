@@ -3,6 +3,8 @@ import {PROJECT_TAGS, PROJECT_STATUS, ProjectSearchPackage, PROTECTED_TERMS} fro
 import {renderCatalogue, loadUnfilteredList} from "./project-renderer.js";
 import {queryProjects} from "./project-manager.js";
 import {SITE_ROOT} from "../paths.js";
+import {ScaleState, ScaleOverride, ScaleStateListener, } from "../general-definitions/scale-definitions.js";
+import {registerStateListener} from "./catalogue-scaler.js";
 
 const TagFactory = await import(new URL('./components/multi-type/tags/tags-factory.js', SITE_ROOT));
 
@@ -26,6 +28,8 @@ const filterBanner = loadFilterBanner();
 const searchPackage = new ProjectSearchPackage();
 const appliedFilters = [];
 
+//Misc classes
+const interfaceState = new ScaleStateListener();
 
 //================ Functions ================
 //==== Element loading ====
@@ -118,7 +122,25 @@ function loadFilterBanner(){
 export function initBrowser(){
     if(!searchRoot) return;
     
+    bindScaleBehaviour();
+}
+
+function bindScaleBehaviour(){
+    const interfaceOverride = new ScaleOverride({
+        name: "compact-search-interface",
+        states: [ScaleState.COMPACT, ScaleState.MODERATE],
+        onApply: () => {compressInterface(true)},
+        onRemove: () => {compressInterface(false)}
+    });
     
+    interfaceState.registerOverride(interfaceOverride);
+    
+    registerStateListener(interfaceState);
+}
+
+//General element functions
+function compressInterface(toggle){
+    searchRoot.classList.toggle('compact-mode',toggle);
 }
 
 //Search submission

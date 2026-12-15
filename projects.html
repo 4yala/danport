@@ -15,7 +15,7 @@
         <main>
             <section aria-label="Project catalogue"
                 data-catalogue="all"
-                class="catalogue-container">
+                class="catalogue-container filled">
                 <h1>Project catalogue</h1>
                 
                 <search id="search-interface" class="catalogue-search-container">
@@ -26,8 +26,9 @@
                             <button type="submit" aria-label="Submit search"
                                 class="search-bar-button"
                                 data-bar-button="submit">
-                                <img src="./images/generic/search-symbol.png" alt="search text button"
-                                    class="inline-icon">
+                                <svg>
+                                    <use href="./images/svgs/symbols.svg#search"/>
+                                </svg>
                             </button>
                             <input type="search"
                                    id="search-input"
@@ -37,16 +38,18 @@
                             <button type="reset" aria-label="Clear search"
                                 class="search-bar-button"
                                 data-bar-button="clear">
-                                <img src="./images/generic/remove-symbol.png" alt="clear text button"
-                                    class="inline-icon">
+                                <svg>
+                                    <use href="./images/svgs/symbols.svg#clear"/>
+                                </svg>
                             </button>
                         </form>
                     </div>
                     <div id="filter-options" class="filter-options">
-                        <button class="add-filter-button"
+                        <button class="add-filter-button interactive filled"
                             data-switch-button="filter-menu">
-                            <img src="./images/generic/tag-symbol.png" alt="tag icon"
-                                class="inline-icon">
+                            <svg class="inline-icon">
+                                <use href="./images/svgs/symbols.svg#tag"/>
+                            </svg>
                             Add filters...
                         </button>
                         <ul id="applied-filters" class="applied-filters-display"

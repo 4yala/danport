@@ -3,8 +3,9 @@ import {Project, PROJECT_TAGS, PROJECT_STATUS, ExternalLink} from "./project-def
 export const projects = [
     new Project({
         id: "crystal-chaos",
+        colour:"124 24 136",
         title: "Crystal Chaos",
-        thumbnail: "./images/projects/crystal-chaos-thumbnail.png",
+        thumbnail: "./images/projects/crystal-chaos-thumbnail.webp",
         description: "Play as a young adventurer, trapped within an expansive " +
             "cave system of a lost civilization in search of the Infamous Power Crystal. " +
             "Featuring 5 zones each with their own ecosystem, filled with a host of deadly enemy types. " +
@@ -29,15 +30,16 @@ export const projects = [
             new ExternalLink({
                 url: "https://clever-critter-games.itch.io/crystal-chaos",
                 label: "Download at ich.io",
-                icon: 'images/icons/itch-io-icon.png'
+                icon: 'images/svgs/icons.svg#itchio'
                 }
             )
         ]
     }),
     new Project({
         id: "portfolio-website",
+        colour:"87 149 200",
         title: "danport.com",
-        thumbnail: "./images/projects/website-thumbnail.png",
+        thumbnail: "./images/projects/website-thumbnail.webp",
         description: "The website you are currently on!",
         tags: [
             PROJECT_TAGS.WEB,
@@ -48,6 +50,13 @@ export const projects = [
         highlights:[
             'Developed through HTML, CSS and JavaScript',
             'Hosted on GitHub Pages'
+        ],
+        links:[
+            new ExternalLink({
+                url: "https://github.com/4yala/danport",
+                label: "View the website repo",
+                icon: 'images/svgs/icons.svg#github'
+            })
         ]
     })
     

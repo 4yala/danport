@@ -5,6 +5,7 @@ import * as SearchUtil from "../utility-modules/search-util.js";
 export class Project{
     constructor({
         id,
+        colour,
         title,
         thumbnail,
         description,
@@ -15,6 +16,7 @@ export class Project{
         links = []}) 
     {
         this.id = id;
+        this.colour= colour;
         this.title = title;
         this.thumbnail = thumbnail;
         this.description = description;

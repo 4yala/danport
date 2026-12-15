@@ -4,138 +4,102 @@ Global
 
 :root{
     /* ========== Colours ========== */
-    /* Palette */
+    /* === Palettes === */
     
-    /* 
-    Primary is used as a baseline for anything that is considered "content"
-    This applies to things like text, buttons, icons, etc 
-    */
-    --primary-first-option: oklch(75% 0.11 270);
-    
-    --primary-colour: oklch(
+    /* Content: text, icons, images, etc */
+    --content-colour: oklch(
         74%
-        var(--primary-chroma)
-        var(--primary-hue)
+        0.056
+        236
     );
-    --primary-chroma: 0.056;
-    --primary-hue: 236;
     
-    --primary-100: oklch(from var(--primary-colour) 90% c h);
-    --primary-300: oklch(from var(--primary-colour) 84% c h);
-    --primary-500: oklch(from var(--primary-colour) l c h);
-    --primary-700: oklch(from var(--primary-colour) 71% c h);
-    --primary-900: oklch(from var(--primary-colour) 65% c h);
+    --content-100: oklch(from var(--content-colour) 90% c h);
+    --content-300: oklch(from var(--content-colour) 84% c h);
+    --content-500: oklch(from var(--content-colour) l c h);
+    --content-700: oklch(from var(--content-colour) 71% c h);
+    --content-900: oklch(from var(--content-colour) 65% c h);
     
-    /*
-    Secondary is a bold, dark, neutral tone, mainly intended for backgrounds that encapsulate content in.
-    Any level of background, page, container, component, etc.
-     */
-    
-    --secondary-colour-0: oklch(0.6 0.05 226);
-    --secondary-colour-1: oklch(0.4 0.048 251);
-    --secondary-colour-2: oklch(0.45 0.05 251);
-    
-    --secondary-colour: oklch(
-        25%
-        var(--secondary-chroma)
-        var(--secondary-hue)
+    --content-accent-colour: oklch(from var(--content-colour) 
+        28% 
+        calc(c + 0.004) 
+        h
     );
-    --secondary-chroma: 0.04;
-    --secondary-hue: 233;
+    --content-accent-colour-transparent: oklch(from var(--content-colour) l c h / .1);
     
-    --secondary-100: oklch(from var(--secondary-colour) 40%  c h);
-    --secondary-300: oklch(from var(--secondary-colour) 32% c h);
-    --secondary-500: oklch(from var(--secondary-colour) l c h);
-    --secondary-700: oklch(from var(--secondary-colour) 17% c h);
-    --secondary-900: oklch(from var(--secondary-colour) 10% c h);
+    /* Block: environment for content to exist within */
+    --block-fill-colour: oklch(
+        20%
+        0.04
+        233
+    );
+
+    --block-fill-100: oklch(from var(--block-fill-colour) 30% c h);
+    --block-fill-300: oklch(from var(--block-fill-colour) 25% c h);
+    --block-fill-500: oklch(from var(--block-fill-colour) l c h);
+    --block-fill-700: oklch(from var(--block-fill-colour) 15% c h);
+    --block-fill-900: oklch(from var(--block-fill-colour) 10% c h);
     
-    /*
-    The tertiary colour is an intentionally contrasting colour.
-    It's intention is still experimental and unsure, although first-hand intention is to highlight certain borders, 
-    accents and complementary details.
-    */
-    --tertiary-colour: oklch(0.6 0.09 186);
-    --tertiary-chroma: 0.09;
-    --tertiary-hue: 186;
+    --block-border-colour: oklch(from var(--block-fill-colour) 
+        27% 
+        calc(c + 0.02) 
+        h
+    );
+    
+    --block-border-100: oklch(from var(--block-border-colour) 37% c h);
+    --block-border-300: oklch(from var(--block-border-colour) 32% c h);
+    --block-border-500: oklch(from var(--block-border-colour) l c h);
+    --block-border-700: oklch(from var(--block-border-colour) 22% c h);
+    --block-border-900: oklch(from var(--block-border-colour) 17% c h);
+
+    
+    /* Individual colours */
+    --interactive-colour1: oklch(70% 0.1 250);
+    --interactive-colour: oklch(82% 0.085 263);
+    
+    --component-colour: oklch(50% 0.1 245);
+    --input-colour: oklch(60% 0.06 239);
     
     
+    /* === Semantic colours === */
     /* General structure */
-    --colour-page: var(--secondary-900);
-    --colour-header: var(--secondary-700);
-    --colour-main-body: oklch(from var(--secondary-500) l c h / 0.7);
+    --colour-page: var(--block-fill-900);
+    --colour-header: var(--block-fill-700);
+    --colour-main-body: oklch(from var(--colour-block-root) l c h / 0.7);
+    --colour-overlay-bg: rgb(219 219 219 / 0.3);
+    --colour-overlay-body: rgb(0 0 0 / 0.75);
     
+    --colour-block-root: var(--block-fill-500);
+    --colour-block-root-border: var(--block-border-500);
+    --colour-block-s1: var(--block-fill-300);
+    --colour-block-s1-border: var(--block-border-300);
     
-    --colour-overlay-bg: auto;
-    --colour-overlay-panel: auto;
+    --colour-block-popup: var(--block-fill-100);
+    --colour-block-popup-border: var(--block-border-100);
     
-    --colour-block-highlight: var(--secondary-300);
-    --colour-block-highlight-border: auto;
-    --colour-block-content: var(--secondary-500);
-    --colour-block-content-border: auto;
-    --colour-block-collection: auto;
-    --colour-block-collection-border: auto;
-    --colour-block-overlay: auto;
-    --colour-block-overlay-border: auto;
+    --colour-block-input: oklch(from var(--input-colour) 27% c h);
+    --colour-block-input-border: var(--input-colour);
     
     /* Individual elements */
-    --colour-content: var(--primary-500);
-    --colour-content-bold: var(--primary-300);
-    --colour-content-muted: var(--primary-700);
-    --colour-content-bg: auto;
-    --colour-content-bg-interacted: auto;
+    --colour-content-title: var(--content-100);
+    --colour-content-bold: var(--content-300);
+    --colour-content: var(--content-500);
+    --colour-content-muted: var(--content-700);
+    
+    --colour-content-bg: var(--content-accent-colour);
+    --colour-content-bg-transparent: var(--content-accent-colour-transparent);
+    --colour-content-bg-interacted: oklch(from var(--content-accent-colour) calc(l + .10) c h);
+    --colour-content-bg-interacted-transparent: oklch(from var(--content-accent-colour-transparent) l c h / 0.3);
+    --colour-content-border: oklch(from var(--content-accent-colour) 60% 0.08 h);
     
     /* THESE ARE NOT RELATED TO EACH OTHER, THEY ARE CURRENTLY EXPLORED AS ALTERNATIVES */
-    --colour-component-border: auto;
-    --colour-component-fill: auto;
+    --colour-component-border: oklch(from var(--component-colour) 65% c h);
+    --colour-component-bg: var(--component-colour);
+    --colour-component-bg-transparent: oklch(from var(--component-colour) l c h / 0.25);
     
     /* Interactive */
-    --colour-interactive: var(--primary-100);
-    --colour-interactive-bg: auto;
-    --colour-interactive-bg-hover: auto;
-    
-    
-    --bg-dark: oklch(0.1 0.05 226);
-    --bg: oklch(0.15 0.05 226);
-    --bg-light: oklch(0.2 0.05 226);
-    
-    --block-bg-dark: var();
-    --block-bg: var();
-    --block-bg-light: var();
-    --block-border-dark: var();
-    --block-border-light: var();
-    
-    --overlay-block-bg:var();
-    --overlay-block-border: var();
-    
-    --text-dark: var();
-    --text-dark-muted: var();
-    --text: var(--primary);
-    --text-muted: oklch(0.76 0.1 226);
-    --text-light: var();
-    --text-light-muted: var();
-    
-    --content-border-dark: var();
-    --content-border-light: var();
-    --content-bg-dark: var();
-    --content-bg: var();
-    --content-bg-light: var();
-    
-    --interactive: oklch(0.7 0.1 260);
-    --interactive-muted: var();
-    
-    
-    /* Older palette */
-    --text-OLD: oklch(0.96 0.1 226);
-    --text-muted-OLD: oklch(0.76 0.1 226);
-    --highlight: oklch(0.5 0.1 226);
-    --border: oklch(0.4 0.1 226);
-    --border-muted: oklch(0.3 0.1 226);
-    --primary: oklch(0.76 0.1 226);
-    --secondary: oklch(0.76 0.1 46);
-    --danger: oklch(0.7 0.1 30);
-    --warning: oklch(0.7 0.1 100);
-    --success: oklch(0.7 0.1 160);
-    --info: oklch(0.7 0.1 260);
+    --colour-interactive: var(--interactive-colour);
+    --colour-interactive-bg: oklch(from var(--interactive-colour) l c h / 0.1);
+    --colour-interactive-bg-hover: oklch(from var(--interactive-colour) l c h / 0.25);
 }
 
 @font-face {
@@ -146,7 +110,6 @@ Global
     font-display: swap;
     
 }
-
 
 body {
     font-family: "Nunito", sans-serif;
@@ -170,8 +133,6 @@ main {
     
     width: fit-content;
     max-width: 96%;
-    
-    background-color: var(--colour-main-body);
 }
 
 /*=========================================
@@ -195,6 +156,8 @@ Header classes
     margin: 0;
     padding: 0;
     gap: 25px;
+
+    font-size: 18px;
 }
 
 .header-nav-link{
@@ -207,11 +170,12 @@ Header classes
 .header-icon{
     width: 28px;
     height: 28px;
+    vertical-align: middle;
 }
 
 .header-interactable {
     color: var(--colour-interactive);
-    
+    background-color: var(--colour-interactive-bg);
     transition: transform 0.2s ease;
 }
 
@@ -220,8 +184,33 @@ Header classes
 }
 
 /*=========================================
+Interactive elements
+========================================= */
+.interactive{
+    padding: 5px;
+    border-radius: 5px;
+    color: var(--colour-interactive);
+}
+
+.interactive.filled{
+    background-color: var(--colour-interactive-bg);
+}
+.interactive:hover{
+    background-color: var(--colour-interactive-bg-hover);
+}
+
+.nav-button{
+    text-decoration: none;
+    display: inline-block;
+}
+
+/*=========================================
 Misc
 ========================================= */
+.main-body-filled{
+    background-color: var(--colour-main-body);
+}
+
 .overlay-root{
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -247,6 +236,7 @@ Misc
     height: 1rem;
 }
 
+
 /*=========================================
 Tags
 ========================================= */
@@ -268,17 +258,23 @@ Tags
     
     flex-shrink: 0;
     
-    border: 1px solid var(--border-muted);
     border-radius: 5px;
     
-    background-color: var(--bg-light);
-
-    color: var(--text);
+    background-color: var(--colour-content-bg);
+    
+    color: var(--colour-content-bold);
     text-decoration: none;
 }
 
-.tag img{
+.tag.bordered{
+    border: 1px solid var(--colour-content-border);
+}
+.tag.transparent{
+    background-color: var(--colour-content-bg-transparent);
+}
+.tag :is(img, svg){
     object-fit: contain;
+    vertical-align: middle;
     
     width: 20px;
     height: 20px;
@@ -290,9 +286,7 @@ Tags
 }
 
 .tag.applicable.applied{
-    
-    background-color: var(--highlight);
-    border: 1px solid var(--border);
+    background-color: var(--colour-content-bg-interacted);
 }
 
 /*=========================================
@@ -302,14 +296,14 @@ Content containers
 .content-container{
     padding: 20px;
 
-    border: 5px solid var(--border-muted);
+    border: 2px solid var(--colour-block-root-border);
     border-radius: 15px;
 
-    background-color: var(--colour-block-content);
+    background-color: var(--colour-block-root);
 }
 
 .content-container p{
     font-size: 18px;
-    color: var(--text-muted);
+    color: var(--colour-content);
 }
 

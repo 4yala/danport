@@ -14,6 +14,6 @@ export const CatalogueConfigs = Object.freeze({
         cardWidth: 300,
         cardHeight: 350,
         cardSeparation: 20,
-        cardBorderSize: 0
+        cardBorderSize: 1
     })
 })

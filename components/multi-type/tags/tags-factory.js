@@ -25,14 +25,18 @@ export function createDefaultTag(label){
 }
 
 export function createApplicableTag(content, value){
+    const svgNs = "http://www.w3.org/2000/svg";
     const tagElem = baseTagElem.content.firstElementChild.cloneNode(true);
 
     const tagLabel = tagElem.querySelector('span');
     tagLabel.textContent = content;
     
     tagElem.classList.add('applicable');
-    const stateImg = document.createElement('img');
-    tagElem.prepend(stateImg);
+    const stateImgContainer = document.createElementNS(svgNs, 'svg');
+    const stateImg = document.createElementNS(svgNs, 'use');
+    
+    tagElem.prepend(stateImgContainer);
+    stateImgContainer.append(stateImg);
     
     const tagClass = new ApplicableTag(tagElem);
     tagClass.applied = value;
@@ -40,6 +44,12 @@ export function createApplicableTag(content, value){
     return tagClass;
 }
 
+export function toggleBorder(tagElem, toggle){
+    if(!tagElem.classList.contains("tag")){
+        console.error("Attempting to modify an element that isn't a tag");
+    }
+    tagElem.classList.toggle("bordered", toggle);
+}
 //================ Class structures ================
 class ApplicableTag {
     #_element;
@@ -49,12 +59,12 @@ class ApplicableTag {
     #contentElem;
     
     //Shortcuts
-    #applyIconSrc = new URL('./images/generic/add-symbol.png',SITE_ROOT);
-    #removeIconSrc = new URL('./images/generic/remove-symbol.png', SITE_ROOT);
+    #applyIconSrc = new URL('./images/svgs/symbols.svg#add',SITE_ROOT);
+    #removeIconSrc = new URL('./images/svgs/symbols.svg#clear', SITE_ROOT);
     
     constructor(element){
         this.#_element = element;
-        this.#stateImg = element.querySelector('img');
+        this.#stateImg = element.querySelector('use');
         this.#contentElem = element.querySelector('span');
     }
     
@@ -67,12 +77,14 @@ class ApplicableTag {
     }
     
     get applied(){
-        return this.#stateImg.src === this.#removeIconSrc.href;
+        return this.#stateImg.getAttribute('href') === this.#removeIconSrc.href;
     }
     
     set applied(value){
         this.#_element.classList.toggle('applied',value);
-        this.#stateImg.src = value ? this.#removeIconSrc.href : this.#applyIconSrc.href;
+        const stateGraphic = value ? this.#removeIconSrc : this.#applyIconSrc;
+        
+        this.#stateImg.setAttribute('href', stateGraphic.href);
     }
     remove(){
         this.#_element.remove();
