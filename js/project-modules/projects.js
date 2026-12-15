@@ -38,15 +38,20 @@ export const projects = [
     new Project({
         id: "portfolio-website",
         colour:"87 149 200",
-        title: "danport.com",
+        title: "danport",
         thumbnail: "./images/projects/website-thumbnail.webp",
-        description: "The website you are currently on!",
+        description: "A hub for all of my published work, also the website you are currently on!\n" +
+            "\nThis was a personal development project I took on after concluding my postgraduate studies at " +
+            "Kingston University. In this project I learned the fundamentals of web development for the first time " +
+            "as well as the languages JavaScript, HTML, and CSS. \n" +
+            "Although completed, I will keep updating the website with new content and possible maintenance and further polishing.\n" +
+            "\nThank you for visiting!",
         tags: [
             PROJECT_TAGS.WEB,
             PROJECT_TAGS.APPLICATION,
         ],
-        status: PROJECT_STATUS.ONGOING,
-        uploadDate: "30/10/2026",
+        status: PROJECT_STATUS.COMPLETED,
+        uploadDate: "15/12/2026",
         highlights:[
             'Developed through HTML, CSS and JavaScript',
             'Hosted on GitHub Pages'

@@ -268,6 +268,7 @@ Project card classes
     margin-inline: 7px;
     margin-block: 0;
     overflow: hidden;
+    white-space: pre-line;
     
     color: var(--colour-content-muted);
 }
@@ -387,6 +388,7 @@ Inspector classes
     margin: 0;
 }
 .inspector-block-property > p{
+    white-space: pre-line;
     margin: 0;
 }
 
