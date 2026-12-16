@@ -1,30 +1,14 @@
-import {SITE_ROOT} from "./paths.js";
+import {SITE_ROOT} from "../paths.js";
+import {initHeader} from "./header-handler.js";
+import {initViewportScaler} from "./viewport-scaler.js";
 
 //================ Generic elements ================
-const header = await loadHeader();
-
 export const overlayContainer = loadOverlay();
 const overlaidElems = [];
 
 //================ Functions ================
 
 //==== Element loaders ====
-async function loadHeader(){
-    const container = document.querySelector("#site-header");
-    if(!container)return null;
-
-    const response = await fetch(
-        new URL ('./components/header.html', SITE_ROOT));
-    const html = await response.text();
-
-    const template = document.createElement('template');
-    template.innerHTML = html;
-
-    const headerElem = template.content.firstElementChild;
-    container.replaceChildren(headerElem);
-
-    return headerElem;
-}
 function loadOverlay(){
     const container = document.createElement('div');
     
@@ -87,9 +71,10 @@ export function disableAllOverlays(){
 
 
 //==== Init ====
-function initPage(){
-    
+async function initPage(){
+    await initHeader();
+    initViewportScaler();
 }
 
-initPage();
+await initPage();
 

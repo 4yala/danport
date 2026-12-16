@@ -1,5 +1,10 @@
 ﻿import {CatalogueConfigs} from "./catalogue-configs.js";
-import {ScaleOverride, ScaleState, ScaleStateListener} from "../general-definitions/scale-definitions.js";
+import {
+    ScaleOverride,
+    ScaleState,
+    ScaleStateBroadcaster,
+    ScaleStateListener
+} from "../general-definitions/scale-definitions.js";
 
 //================ Variables ================
 
@@ -18,18 +23,19 @@ const containerSurplus =
     (parseFloat(catalogueStyles.borderInlineWidth) * 2);
 const screenWidthUse = parseFloat(mainStyles.maxWidth) /100;
 
-//Dynamic 
-const stateListeners = [];
+//Services
+const scaleBroadcaster = new ScaleStateBroadcaster();
+const catalogueState = new ScaleStateListener();
+
+//Dynamic
 let lastScreenWidth = 1920 * screenWidthUse;
 let cardsPerRow = scaleConfig.maxCardsPerRow;
 
-//Misc
-const catalogueState = new ScaleStateListener();
     
 //================ Functions ================
 
 //Public API
-export function initScaler() {
+export function initCatalogueScaler() {
     //Apply initial config
     catalogue.style.setProperty(
         '--card-width',
@@ -62,19 +68,11 @@ export function initScaler() {
     
     
     catalogueState.registerOverride(catalogueOverride);
-    stateListeners.push(catalogueState);
+    scaleBroadcaster.registerStateListener(catalogueState);
     window.addEventListener('resize', handleResize);
     
     //Determine state at init
     handleResize();
-}
-
-export function registerStateListener(listener){
-    if(!listener instanceof ScaleStateListener){
-        console.error("Submitted listener is not a a valid ScaleStateListener instance");
-        return;
-    }
-    stateListeners.push(listener);
 }
 
 //Processes
@@ -91,14 +89,12 @@ function updateScale(newCardAmount){
     );
     
     //Update state
-    if(newCardAmount === 1){
-        broadcastScaleState(ScaleState.COMPACT);
-    }
+    if(newCardAmount === 1)
+        scaleBroadcaster.broadcastScaleState(ScaleState.COMPACT);
     else if(newCardAmount === 2)
-        broadcastScaleState(ScaleState.MODERATE);
+        scaleBroadcaster.broadcastScaleState(ScaleState.MODERATE);
     else if(cardsPerRow <= 2 && newCardAmount > 2)
-        broadcastScaleState(ScaleState.UNRESTRICTED)
-    
+        scaleBroadcaster.broadcastScaleState(ScaleState.UNRESTRICTED);
     cardsPerRow = newCardAmount;
 }
 function handleResize(){
@@ -135,12 +131,6 @@ function handleResize(){
 }
 
 
-function broadcastScaleState(newState){
-    stateListeners.forEach(stateListener => {
-        stateListener.updateState(newState);
-    })
-}
-
 function onCompact(toggle){
     if(typeof toggle !== 'boolean'){
         console.error(`Parameter introduced = ${toggle}, is not a boolean`)
@@ -150,3 +140,5 @@ function onCompact(toggle){
 }
 
 //Public API
+export const registerCatalogueStateListener =
+    scaleBroadcaster.registerStateListener.bind(scaleBroadcaster);

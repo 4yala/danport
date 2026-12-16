@@ -4,7 +4,7 @@ import {renderCatalogue, loadUnfilteredList} from "./project-renderer.js";
 import {queryProjects} from "./project-manager.js";
 import {SITE_ROOT} from "../paths.js";
 import {ScaleState, ScaleOverride, ScaleStateListener, } from "../general-definitions/scale-definitions.js";
-import {registerStateListener} from "./catalogue-scaler.js";
+import {registerCatalogueStateListener} from "./catalogue-scaler.js";
 
 const TagFactory = await import(new URL('./components/multi-type/tags/tags-factory.js', SITE_ROOT));
 
@@ -22,7 +22,6 @@ const searchInput = loadSearchInput();
 const filterOptions = searchRoot?.querySelector('#filter-options');
 const filterMenu = loadFilterMenu();
 const filterBanner = loadFilterBanner();
-
 
 //Dynamic
 const searchPackage = new ProjectSearchPackage();
@@ -127,7 +126,7 @@ export function initBrowser(){
 
 function bindScaleBehaviour(){
     const interfaceOverride = new ScaleOverride({
-        name: "compact-search-interface",
+        name: "moderate-search-interface",
         states: [ScaleState.COMPACT, ScaleState.MODERATE],
         onApply: () => {compressInterface(true)},
         onRemove: () => {compressInterface(false)}
@@ -135,7 +134,7 @@ function bindScaleBehaviour(){
     
     interfaceState.registerOverride(interfaceOverride);
     
-    registerStateListener(interfaceState);
+    registerCatalogueStateListener(interfaceState);
 }
 
 //General element functions

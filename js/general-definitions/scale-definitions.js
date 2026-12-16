@@ -5,6 +5,22 @@ export const ScaleState = Object.freeze({
     COMPACT: 'compact',
 })
 
+export class ScaleStateBroadcaster{
+    #stateListeners = [];
+    registerStateListener(listener){
+        if(!(listener instanceof ScaleStateListener)){
+            console.error("Attempting to register an invalid listener");
+            return;
+        }
+        this.#stateListeners.push(listener);
+    }
+    
+    broadcastScaleState(newState){
+        for(const listener of this.#stateListeners){
+            listener.updateState(newState);
+        }
+    }
+}
 export class ScaleStateListener{
     //Init properties
     #overrides = new Map();
@@ -54,7 +70,6 @@ export class ScaleStateListener{
         })
     }
 }
-
 export class ScaleOverride{
     constructor({name, states, onApply, onRemove}){
         //Validation
@@ -75,6 +90,8 @@ export class ScaleOverride{
         this.onRemove = onRemove;
     }
 }
+
+
 
 //Individual classes
 export class CatalogueScaleConfig{

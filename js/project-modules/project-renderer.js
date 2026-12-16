@@ -1,5 +1,5 @@
 ﻿import * as ProjectManager from "./project-manager.js";
-import * as MainUtil from "../main.js"
+import * as MainUtil from "../main-modules/main.js"
 import {SITE_ROOT} from "../paths.js";
 import "../utility-modules/extension-functions.js"
 

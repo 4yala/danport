@@ -1,5 +1,6 @@
 ﻿<header class="main-header">
-    <nav aria-label="Main navigation">
+    <nav aria-label="Main navigation" class="concealable"
+        data-visibility="conditional">
         <ul class="header-options">
             <li><a class="nav-button interactive"
                    href="./index.html">Home</a></li>
@@ -9,19 +10,16 @@
                    href="./about.html">About</a> </li>
         </ul>
     </nav>
-
-    <nav aria-label="Professional links">
-        <ul class="header-options">
-            <li><a href="https://github.com/4yala">
-                <svg class="header-icon interactive">
-                    <use href="./images/svgs/icons.svg#github"/>
-                </svg>
-            </a></li>
-            <li><a href="https://ayeala.itch.io/">
-                <svg class="header-icon interactive">
-                    <use href="./images/svgs/icons.svg#itchio"/>
-                </svg>
-            </a></li>
-        </ul>
-    </nav>
+    
+    <button type="button" aria-label="Open header options panel"
+        class="nav-button"
+        data-visibility="permanent">
+        <svg class="header-icon interactive">
+            <use href="./images/svgs/symbols.svg#hamburger"/>
+        </svg>
+    </button>
 </header>
+
+<div id="header-options-overlay" class="overlay-full-bg">
+    
+</div>
