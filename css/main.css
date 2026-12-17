@@ -219,32 +219,6 @@ Misc
     background-color: var(--colour-main-body);
 }
 
-.overlay-root{
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    
-    position: fixed;
-    inset: 0;
-    
-    pointer-events: none;
-}
-
-.overlay-full-bg{
-    display: none;
-    justify-content: flex-end;
-    align-items: center;
-
-    min-height: 100%;
-    min-width: 100%;
-
-    background-color: var(--colour-overlay-bg);
-    backdrop-filter: blur(5px);
-}
-
-.active {
-    display: flex;
-    pointer-events: auto;
-}
 
 .inline-icon{
     object-fit: contain;
@@ -256,8 +230,96 @@ Misc
     height: 1rem;
 }
 
+
+/*=========================================
+States
+========================================= */
+.active {
+    pointer-events: auto;
+}
+
 .concealable.concealed{
     display: none;
+}
+
+/*=========================================
+Overlays
+========================================= */
+.overlay-root{
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+}
+
+.overlay-menu{
+    padding: 0;
+    margin: 0;
+    
+    border: none;
+    background-color: transparent;
+}
+
+.overlay-menu:focus {
+    outline: none;
+}
+
+.overlay-menu:open{
+    display: flex;
+    border: none;
+}
+
+.overlay-menu::backdrop{
+    background-color: var(--colour-overlay-bg);
+    backdrop-filter: blur(5px);
+}
+
+.overlay-menu.vertical{
+    min-height: 100dvh;
+}
+
+.overlay-menu.right{
+    position: fixed;
+    inset-inline: auto 0;
+    
+    max-width: 100%;
+}
+
+
+.overlay-menu-close-button{
+    cursor: pointer;
+    align-self: center;
+    
+    padding: 0;
+    margin: 5px;
+    
+    flex-shrink: 0;
+    aspect-ratio: 2/5;
+    height: 100px;
+    
+    color: var(--colour-interactive);
+    border: none;
+    outline: none;
+    background: none;
+}
+
+.overlay-menu-close-button :is(img, svg){
+    display: block;
+    object-fit: fill;
+
+    width: 40px;
+    height: 100px;
+}
+
+.overlay-full-bg{
+    justify-content: flex-end;
+    align-items: center;
+
+    min-height: 100%;
+    min-width: 100%;
+
+    background-color: var(--colour-overlay-bg);
+    backdrop-filter: blur(5px);
 }
 
 /*=========================================

@@ -33,13 +33,23 @@ export function enableOverlay(elem){
         return;
     }
     
-    document.body.classList.add('overlay-active');
+    if(elem instanceof  HTMLDialogElement){
+        elem.addEventListener('close', disposeOverlay);
+        elem.showModal();
+    }
+    else{
+        elem.classList.add('active');
+    }
     
-    elem.classList.add('active');
+    document.body.classList.add('overlay-active');
     overlaidElems.push(elem);
 }
 
 export function disableOverlay(elem){
+    if(elem instanceof HTMLDialogElement){
+        elem.close();
+        return;
+    }
     const index = overlaidElems.indexOf(elem);
     if(index === -1){
         console.error("Requested item to disable from overlay is not registered as enabled");
@@ -61,14 +71,28 @@ export function disableAllOverlays(){
     }
     
     for (const overlay of overlaidElems){
-        overlay.classList.remove('active');
+        if(overlay instanceof HTMLDialogElement)
+            overlay.close();
+        else
+            overlay.classList.remove('active');
+        
     }
-    overlaidElems.length = 0;
     
+    overlaidElems.length = 0;
     document.body.classList.remove('overlay-active');
 }
 
+function disposeOverlay(event){
+    const elem = event.currentTarget;
+    const index = overlaidElems.indexOf(elem);
+    
+    overlaidElems.splice(index, 1);
+    elem.removeEventListener('close', disposeOverlay);
 
+    if(overlaidElems.length === 0){
+        document.body.classList.remove('overlay-active');
+    }
+}
 
 //==== Init ====
 async function initPage(){
