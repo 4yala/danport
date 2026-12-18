@@ -315,7 +315,7 @@ Overlays
     outline: none;
 }
 
-.overlay-menu:open{
+.overlay-menu[open]{
     display: flex;
     border: none;
 }
