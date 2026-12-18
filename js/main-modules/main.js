@@ -2,6 +2,7 @@ import {SITE_ROOT} from "../paths.js";
 import {initHeader} from "./header-handler.js";
 import {initViewportScaler} from "./viewport-scaler.js";
 
+/*
 //================ Generic elements ================
 export const overlayContainer = loadOverlay();
 const overlaidElems = [];
@@ -93,6 +94,7 @@ function disposeOverlay(event){
         document.body.classList.remove('overlay-active');
     }
 }
+*/
 
 //==== Init ====
 async function initPage(){

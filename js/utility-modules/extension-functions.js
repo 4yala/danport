@@ -6,7 +6,6 @@ Element.prototype.addCustomEventListener = function(type, callback){
         default:
             console.warn(`Unknown custom event type setup attempted: ${type}`);
             break;
-        
         case 'tracked-click':
             bindTrackedClickCallback(this, callback);
             break;
@@ -18,19 +17,17 @@ function bindTrackedClickCallback(element, callback){
     const trackedEvent = {
         pressEvent: null,
         releaseEvent : null
-    }
+    };
     
     //Standard cases
     element.addEventListener('pointerdown', (event) => {
         if(!event.isPrimary || trackedEvent.pressEvent)return;
         trackedEvent.pressEvent = event;
-    })
+    });
     
     document.addEventListener('pointerup', (event) => {
         if(!trackedEvent.pressEvent)return;
         if(event.pointerId !== trackedEvent.pressEvent.pointerId) return;
-        
-        
         trackedEvent.releaseEvent = event;
         
         //Fire callback
@@ -42,7 +39,7 @@ function bindTrackedClickCallback(element, callback){
             trackedEvent.pressEvent = null;
             trackedEvent.releaseEvent = null;
         }
-    })
+    });
     
     //Exceptional cases
     document.addEventListener('pointercancel', (event) =>{
@@ -51,7 +48,7 @@ function bindTrackedClickCallback(element, callback){
         
         trackedEvent.pressEvent = null;
         trackedEvent.releaseEvent = null;
-    })
+    });
     
     
     /*

@@ -314,14 +314,12 @@ Inspector classes
 .inspector-container{
     display: flex;
     flex-direction: column;
-    align-self: stretch;
     
     overflow-y: auto;
     overscroll-behavior: contain;
     
     padding: 20px;
     gap: 5px;
-    box-sizing: border-box;
     
     width: 600px;
     max-width: 100%;

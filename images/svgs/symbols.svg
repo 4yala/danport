@@ -29,5 +29,8 @@
             <path
                     d="M 35 5 L 5 50 L 35 95" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
         </symbol>
+        <symbol id="vertical-separator" viewBox="0 0 50 5" preserveAspectRatio="none" fill="none" stroke="currentColor">
+            <line x1="0" y1="1" x2="50" y2="1" stroke-width="5"/>
+        </symbol>
     </defs>
 </svg>

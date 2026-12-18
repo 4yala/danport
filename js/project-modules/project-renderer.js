@@ -1,5 +1,5 @@
 ﻿import * as ProjectManager from "./project-manager.js";
-import * as MainUtil from "../main-modules/main.js"
+import * as OverlayManager from "../main-modules/overlay-manager.js"
 import {SITE_ROOT} from "../paths.js";
 import "../utility-modules/extension-functions.js"
 
@@ -36,7 +36,7 @@ async function loadInspector(){
     template.innerHTML = html;
     
     const inspectorElem = template.content.firstElementChild;
-    MainUtil.overlayContainer.append(inspectorElem);
+    OverlayManager.overlayContainer.append(inspectorElem);
     
     //Bind exit logic
     const inspectorPanel = inspectorElem.querySelector('#inspector-panel');
@@ -45,7 +45,7 @@ async function loadInspector(){
         if(!inspectorPanel.contains(event.releaseEvent.target)){
             hideInspector();
         }
-    })
+    });
     
     return inspectorElem;
 }
@@ -151,9 +151,7 @@ function renderInspector(project){
     
     populateInspector(project);
     
-    MainUtil.enableOverlay(projectInspector);
-    document.querySelector('body').classList.add('overlay-active');
-    projectInspector.classList.add('active');
+    OverlayManager.enableOverlay(projectInspector);
 }
 
 function populateInspector(project){
@@ -216,5 +214,5 @@ function populateInspector(project){
     }
 }
 function hideInspector(){
-    MainUtil.disableOverlay(projectInspector);
+    OverlayManager.disableOverlay(projectInspector);
 }

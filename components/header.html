@@ -1,25 +1,64 @@
 ﻿<header class="main-header">
     <nav aria-label="Main navigation" class="concealable"
         data-visibility="conditional">
-        <ul class="header-options">
+        <ul class="header-options bar">
             <li><a class="nav-button interactive"
-                   href="./index.html">Home</a></li>
+                   href="./index.html"><b>Home</b></a></li>
             <li><a class="nav-button interactive"
-                   href="./projects.html">Projects</a></li>
+                   href="./projects.html"><b>Projects</b></a></li>
             <li><a class="nav-button interactive"
-                   href="./about.html">About</a> </li>
+                   href="./about.html"><b>About</b></a> </li>
         </ul>
     </nav>
     
     <button type="button" aria-label="Open header options panel"
         class="nav-button"
-        data-visibility="permanent">
+        data-visibility="permanent"
+        data-header-button="menu-prompter">
         <svg class="header-icon interactive">
             <use href="./images/svgs/symbols.svg#hamburger"/>
         </svg>
     </button>
 </header>
 
-<div id="header-options-overlay" class="overlay-full-bg">
-    
-</div>
+<dialog id="header-options-overlay" class="overlay-menu right vertical">
+    <button type="button" class="overlay-menu-close-button">
+        <svg>
+            <use href="./images/svgs/symbols.svg#arrow"/>
+        </svg>
+    </button>
+    <article class="header-dropdown-menu"
+        id="header-options-panel">
+        <h2>danport</h2>
+
+        <svg class="vertical-separator">
+            <use href="./images/svgs/symbols.svg#vertical-separator"/>
+        </svg>
+        
+        <ul class="header-options dropdown-menu">
+            <li><a class="nav-button interactive"
+                   href="./index.html"><b>Home</b></a></li>
+            <li><a class="nav-button interactive"
+                   href="./projects.html"><b>Projects</b></a></li>
+            <li><a class="nav-button interactive"
+                   href="./about.html"><b>About</b></a> </li>
+        </ul>
+        
+        <svg class="vertical-separator">
+            <use href="./images/svgs/symbols.svg#vertical-separator"/>
+        </svg>
+        
+        <ul class="header-options dropdown-menu horizontal">
+            <li><a href="https://github.com/4yala">
+                <svg class="header-icon large interactive">
+                    <use href="./images/svgs/icons.svg#github"/>
+                </svg>
+            </a></li>
+            <li><a href="https://ayeala.itch.io/">
+                <svg class="header-icon large interactive">
+                    <use href="./images/svgs/icons.svg#itchio"/>
+                </svg>
+            </a></li>
+        </ul>
+    </article>
+</dialog>
