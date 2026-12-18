@@ -30,7 +30,7 @@ export function processSpecialCharacters(string, protectedChars = [], protectedT
 
     //Protect characters
     for (let i = 0; i< protectedChars.length; i++){
-        const char = protectedTerms[i];
+        const char = protectedChars[i];
         const escapedChar = RegExp.escape(char);
         const charRegExp = new RegExp(escapedChar, 'g');
 
