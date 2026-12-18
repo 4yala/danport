@@ -59,6 +59,8 @@ function loadSearchInput(){
     //Search bar clears (When the button is interacted with)
     searchForm.addEventListener('reset', () =>{
         clearButton.hidden = true;
+        searchPackage.searchTokens = [];
+        submitSearchPackage();
     })
     
     return inputElem;
