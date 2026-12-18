@@ -124,6 +124,7 @@ body.overlay-active{
 }
 
 main {
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     margin: 0 auto;
@@ -134,6 +135,7 @@ main {
     width: fit-content;
     max-width: 96%;
 }
+
 
 /*=========================================
 Header classes
@@ -260,7 +262,6 @@ Misc
 .main-body-filled{
     background-color: var(--colour-main-body);
 }
-
 
 .inline-icon{
     object-fit: contain;

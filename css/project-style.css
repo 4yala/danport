@@ -4,6 +4,7 @@ Catalogue classes
 .catalogue-container{ /* Root element */
     /* =========Variables========= */
 
+    box-sizing: border-box;
     /* Configuration */
     --card-width: 300px;
     --card-height: 350px;
@@ -117,13 +118,19 @@ Catalogue classes
     outline: none;
     border: none;
     
+    appearance: none;
+    -webkit-appearance: none;
+    
     color:inherit;
     font: inherit;
     background: none;
 }
 
-.search-bar-body > input[type='search']::-webkit-search-cancel-button{
+.search-bar-body > input[type='search']::-webkit-search-decoration,
+.search-bar-body > input[type='search']::-webkit-search-cancel-button
+{
     display: none;
+    -webkit-appearance: none;
 }
 
 .search-bar-button{
@@ -227,6 +234,8 @@ Project card classes
 .project-card{
     --card-colour: auto;
     
+    
+    box-sizing: border-box;
     cursor: pointer;
     
     display: flex;
