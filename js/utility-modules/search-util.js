@@ -17,7 +17,7 @@ export function processSpecialCharacters(string, protectedChars = [], protectedT
     //Protect terms
     for (let i = 0; i < protectedTerms.length; i++){
         const term = protectedTerms[i];
-        const escapedTerm = RegExp.escape(term);
+        const escapedTerm = escapeRegExp(term);
         const termRegExp = new RegExp(escapedTerm,"gi");
 
         processedText = processedText.replace(
@@ -31,7 +31,7 @@ export function processSpecialCharacters(string, protectedChars = [], protectedT
     //Protect characters
     for (let i = 0; i< protectedChars.length; i++){
         const char = protectedChars[i];
-        const escapedChar = RegExp.escape(char);
+        const escapedChar = escapeRegExp(char);
         const charRegExp = new RegExp(escapedChar, 'g');
 
         processedText = processedText.replace(
@@ -47,7 +47,7 @@ export function processSpecialCharacters(string, protectedChars = [], protectedT
 
     //Filter out characters that aren't letters or numbers, OR the special preservation
     //character
-    const escapedPreserveChar = RegExp.escape(PRESERVATION_CHAR);
+    const escapedPreserveChar = escapeRegExp(PRESERVATION_CHAR);
     const excludeRegExp = new RegExp(
         `[^a-zA-Z0-9\\s${escapedPreserveChar}]`,
         'g'
@@ -65,7 +65,7 @@ export function processSpecialCharacters(string, protectedChars = [], protectedT
         const charLabel = `${PRESERVATION_CHAR}` +
             `PROTECTEDCHAR${i}` +
             `${PRESERVATION_CHAR}`;
-        const escapedCharLabel = RegExp.escape(charLabel);
+        const escapedCharLabel = escapeRegExp(charLabel);
         const charLabelRegExp = new RegExp(escapedCharLabel, 'g');
 
         processedText = processedText.replace(
@@ -79,7 +79,7 @@ export function processSpecialCharacters(string, protectedChars = [], protectedT
         const termLabel = `${PRESERVATION_CHAR}` +
             `PROTECTEDTERM${i}` +
             `${PRESERVATION_CHAR}`;
-        const escapedTermLabel = RegExp.escape(termLabel);
+        const escapedTermLabel = escapeRegExp(termLabel);
         const termLabelRegExp = new RegExp(escapedTermLabel, 'g');
 
         processedText = processedText.replace(
@@ -104,7 +104,7 @@ export class CharacterRule{
 
         for (let i = 0; i < this.characters.length; i++){
             const char = this.characters[i];
-            const escapedChar = RegExp.escape(char);
+            const escapedChar = escapeRegExp(char);
             const charRegExp = new RegExp(escapedChar, 'g');
 
             processedText = processedText.replace(
@@ -125,7 +125,7 @@ export class CharacterRule{
             const label = `${PRESERVATION_CHAR}` +
                 `${this.protectedLabel}${i}` +
                 `${PRESERVATION_CHAR}`;
-            const escapedLabel = RegExp.escape(label);
+            const escapedLabel = escapeRegExp(label);
             const labelRegExp =  new RegExp(escapedLabel, 'g');
 
             processedText = processedText.replace(
@@ -143,4 +143,9 @@ export function generateTokens(string){
     const tokens = string.split(/\s+/);
     
     return [...new Set(tokens)];
+}
+
+//================ Compatibility functions ================
+function escapeRegExp(string) {
+    return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
