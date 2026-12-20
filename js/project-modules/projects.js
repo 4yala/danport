@@ -63,6 +63,45 @@ export const projects = [
                 icon: 'images/svgs/icons.svg#github'
             })
         ]
+    }),
+    new Project({
+        id: "grav-playground",
+        colour:"196 201 242",
+        title: "Gravity Playground",
+        thumbnail: "./images/projects/gravity-playground-thumbnail.webp",
+        description: "A playable prototype of a platformer-type character controller incorporating gravity bending mechanics.\n" +
+            "Includes two playable scenes:\n" +
+            "The bird cage - Explore, break, solve, and manoeuvre your way through the gigantic bird cage trapping you.\n" +
+            "The test room - Observe the composition of object data and experiment the available interactions in an enclosed room.\n\n"+
+            "Made as my 2nd year undergraduate project.",
+        tags:[
+            PROJECT_TAGS.GAME,
+            PROJECT_TAGS.APPLICATION,
+            PROJECT_TAGS.WEB,
+            PROJECT_TAGS.UNITY,
+            PROJECT_TAGS.TOOL
+        ],
+        status: PROJECT_STATUS.COMPLETED,
+        uploadDate: "16/12/2024",
+        highlights:[
+            'A playable prototype of a platformer character controller.',
+            'Incorporates gravity-based mechanics, allowing interactions with structure surfaces, and unique object handling.',
+            'Two included scenes, a playable level, and a build-based debug scene.',
+            'Presented as my 2nd year undergraduate project.',
+            'Ported to WebGL.'
+        ],
+        links:[
+            new ExternalLink({
+                url: "https://github.com/4yala/GravityPlayground",
+                label: "View the project repo",
+                icon: 'images/svgs/icons.svg#github'
+            }),
+            new ExternalLink({
+                url:"https://ayeala.itch.io/gravity-playground",
+                label: "Play on itch.io",
+                icon: 'images/svgs/icons.svg#itchio'
+            })
+        ]
     })
     
 ]
