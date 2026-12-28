@@ -94,6 +94,7 @@ export const PROJECT_TAGS = Object.freeze({
     APPLICATION: 'Application',
     ASSET: 'Asset',
     TOOL: 'Tool',
+    UNIVERSITY: 'University',
     
     /*Project technologies*/
     UNITY: 'Unity',

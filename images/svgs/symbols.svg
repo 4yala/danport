@@ -26,11 +26,10 @@
             <path d="M19 8 H1 C0.448 8 0 8.448 0 9 C0 9.553 0.448 10 1 10 H19 C19.552 10 20 9.553 20 9 C20 8.448 19.552 8 19 8 Z M19 16 H1 C0.448 16 0 16.448 0 17 C0 17.553 0.448 18 1 18 H19 C19.552 18 20 17.553 20 17 C20 16.448 19.552 16 19 16 Z M1 2 H19 C19.552 2 20 1.553 20 1 C20 0.448 19.552 0 19 0 H1 C0.448 0 0 0.448 0 1 C0 1.553 0.448 2 1 2 Z"/>
         </symbol>
         <symbol id="arrow" viewBox="0 0 40 100" fill="none" stroke="currentColor">
-            <path
-                    d="M 35 5 L 5 50 L 35 95" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M 35 5 L 5 50 L 35 95" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
         </symbol>
         <symbol id="vertical-separator" viewBox="0 0 50 5" preserveAspectRatio="none" fill="none" stroke="currentColor">
-            <line x1="0" y1="1" x2="50" y2="1" stroke-width="5"/>
+            <line x1="2.5" y1="2.5" x2="47.5" y2="2.5" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
         </symbol>
     </defs>
 </svg>

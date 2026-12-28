@@ -16,15 +16,15 @@ export const projects = [
         tags: [
             PROJECT_TAGS.GAME,
             PROJECT_TAGS.APPLICATION,
-            PROJECT_TAGS.UE
+            PROJECT_TAGS.UE,
+            PROJECT_TAGS.UNIVERSITY
         ],
         status: PROJECT_STATUS.COMPLETED,
         uploadDate: "30/04/2025",
         highlights:[
-            'One of my final projects in my undergrad at ARU',
-            'A collaborative project developed by 24 students',
-            'Developed weapon, power-up, and resource systems',
-            'Developed through UE5 blueprints',
+            "A collaborative project between 24 students for a university module.",
+            "Developed through UE5 blueprints.",
+            "Responsible for combat, weapon, power-up, and resource systems."
         ],
         links:[
             new ExternalLink({
@@ -40,11 +40,10 @@ export const projects = [
         colour:"87 149 200",
         title: "danport",
         thumbnail: "./images/projects/website-thumbnail.webp",
-        description: "A hub for all of my published work, also the website you are currently on!\n" +
-            "\nThis was a personal development project I took on after concluding my postgraduate studies at " +
-            "Kingston University. In this project I learned the fundamentals of web development for the first time " +
-            "as well as the languages JavaScript, HTML, and CSS. \n" +
-            "Although completed, I will keep updating the website with new content and possible maintenance and further polishing.\n" +
+        description: "A hub for all of my published work, also the website you are currently visiting!\n" +
+            "\nThis was a personal development project I undertook following the completion of my Master's studies." +
+            "It was also my first opportunity to get acquainted with the fundamentals of web development." +
+            "\nAlthough initial development is complete, I'll continue updating the website with new content, maintenance and further refinements.\n" +
             "\nThank you for visiting!",
         tags: [
             PROJECT_TAGS.WEB,
@@ -53,8 +52,10 @@ export const projects = [
         status: PROJECT_STATUS.COMPLETED,
         uploadDate: "15/12/2026",
         highlights:[
-            'Developed through HTML, CSS and JavaScript',
-            'Hosted on GitHub Pages'
+            "A personal development project, the goal was to learn the fundamentals of web development, as well as develop proficiency in markup and style sheet languages.",
+            "Developed exclusively through HTML, CSS, and JavaScript.",
+            "Established a modular data-driven content management architecture, allowing new project entries to be introduced and dynamically presented throughout the website.",
+            "Published and hosted through GitHub Pages."
         ],
         links:[
             new ExternalLink({
@@ -79,16 +80,17 @@ export const projects = [
             PROJECT_TAGS.APPLICATION,
             PROJECT_TAGS.WEB,
             PROJECT_TAGS.UNITY,
-            PROJECT_TAGS.TOOL
+            PROJECT_TAGS.TOOL,
+            PROJECT_TAGS.UNIVERSITY
         ],
         status: PROJECT_STATUS.COMPLETED,
         uploadDate: "16/12/2024",
         highlights:[
-            'A playable prototype of a platformer character controller.',
-            'Incorporates gravity-based mechanics, allowing interactions with structure surfaces, and unique object handling.',
-            'Two included scenes, a playable level, and a build-based debug scene.',
-            'Presented as my 2nd year undergraduate project.',
-            'Ported to WebGL.'
+            "A self-directed university personal development project, the goal was to develop an independent player feature that enabled unconventional interaction with the surrounding environment.",
+            "The player controller incorporates a hybrid system wrapped around Unity's rigidbodies, using engine-defined gravity as well as dynamically generated force towards user-input directions.",
+            "Player orientation dynamically adapts, maintaining consistent player controls while allowing traversal through any surface.",
+            "Gravity system extended onto interactive objects, enabling manipulation in a similar manner to the player.",
+            "Published as a browser-playable WebGL build."
         ],
         links:[
             new ExternalLink({
